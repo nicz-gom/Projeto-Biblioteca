@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Configuracao do JPA (Jakarta Persistence 3.1) com Hibernate como provedor.
+
+    Os valores de conexao abaixo sao os padroes. Para usar outro usuario/senha
+    sem editar este arquivo, inicie a aplicacao com, por exemplo:
+        -Ddb.user=aluno -Ddb.password=minhaSenha
+    (ver database.DatabaseMain). A mesma configuracao e usada pelo DAO JDBC.
+-->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="bibliotecaPU" transaction-type="RESOURCE_LOCAL">
+        <!-- Implementacao do JPA -->
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Entidades gerenciadas -->
+        <class>modules.livro.model.Livro</class>
+        <class>modules.usuario.model.Usuario</class>
+        <class>modules.emprestimo.model.Emprestimo</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Conexao com o MySQL (padrao JPA) -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/biblioteca?createDatabaseIfNotExist=true&amp;useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=America/Sao_Paulo"/>
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value="root"/>
+
+            <!-- Configuracoes especificas do Hibernate -->
+            <!-- O dialeto (MySQLDialect) e detectado automaticamente pelo Hibernate 6 -->
+            <!-- update: cria/atualiza as tabelas a partir das entidades, sem apagar dados -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <!-- Exibe no console o SQL gerado pelo Hibernate (util para comparar com o JDBC) -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="false"/>
+            <property name="hibernate.highlight_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>
